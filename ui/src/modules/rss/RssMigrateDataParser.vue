@@ -82,15 +82,17 @@ defineExpose({
       </ol>
     </template>
     <template #actions>
-      <VButton ghost size="sm" type="default" @click="openDocument"> 查阅详细迁移文档 </VButton>
+      <VButton variant="ghost" size="sm" color="neutral" @click="openDocument">
+        查阅详细迁移文档
+      </VButton>
     </template>
     <template #extra-selectors>
-      <span class=":uno: my-2 block text-sm text-gray-500">或输入 RSS 订阅链接</span>
+      <span class=":uno: my-2 block text-sm text-foreground-muted">或输入 RSS 订阅链接</span>
       <div>
         <FormKit v-model="rssUrl" type="url" placeholder="请输入 RSS 订阅链接" validation="url">
           <template #suffix>
             <VButton
-              type="primary"
+              color="primary"
               size="sm"
               class=":uno: mx-1"
               :loading="loading"

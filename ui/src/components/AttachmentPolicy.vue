@@ -92,7 +92,7 @@ watch(
       <VAlert
         v-if="!activatedPluginNames.includes('PluginS3ObjectStorage')"
         title="警告"
-        type="warning"
+        color="warning"
         :closable="false"
       >
         <template #description>
@@ -103,7 +103,7 @@ watch(
           进行安装。
         </template>
       </VAlert>
-      <VAlert v-else-if="isSelectLocal" title="警告" type="warning">
+      <VAlert v-else-if="isSelectLocal" title="警告" color="warning">
         <template #description>
           部分云存储附件选择了本地存储策略，原云存储文件将不能进行远程管理
         </template>

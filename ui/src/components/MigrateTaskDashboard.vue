@@ -78,26 +78,28 @@ const typeLabelMap: Record<string, string> = {
   counter: '统计'
 }
 
-const statusMeta: Record<MigrateTaskState, { label: string; dot: string; badge: string }> = {
+type StatusColor = 'neutral' | 'info' | 'success' | 'danger'
+
+const statusMeta: Record<MigrateTaskState, { label: string; color: StatusColor; bar: string }> = {
   pending: {
     label: '等待中',
-    dot: 'bg-gray-400',
-    badge: 'bg-gray-100 text-gray-700'
+    color: 'neutral',
+    bar: 'bg-border'
   },
   running: {
     label: '执行中',
-    dot: 'bg-blue-500 animate-pulse',
-    badge: 'bg-blue-100 text-blue-700'
+    color: 'info',
+    bar: 'bg-info animate-pulse'
   },
   success: {
     label: '成功',
-    dot: 'bg-green-500',
-    badge: 'bg-green-100 text-green-700'
+    color: 'success',
+    bar: 'bg-success'
   },
   failed: {
     label: '失败',
-    dot: 'bg-red-500',
-    badge: 'bg-red-100 text-red-700'
+    color: 'danger',
+    bar: 'bg-danger'
   }
 }
 
@@ -132,29 +134,29 @@ watch(
   <div class=":uno: space-y-4">
     <!-- 统计卡片 -->
     <div v-if="globalStats.total > 0" class=":uno: grid grid-cols-2 gap-3 md:grid-cols-4">
-      <div class=":uno: rounded-lg bg-gray-50 p-3 text-center">
-        <div class=":uno: text-2xl text-gray-900 font-bold">{{ globalStats.total }}</div>
-        <div class=":uno: text-xs text-gray-500">总任务</div>
+      <div class=":uno: rounded-lg bg-surface-subtle p-3 text-center">
+        <div class=":uno: text-2xl text-foreground font-bold">{{ globalStats.total }}</div>
+        <div class=":uno: text-xs text-foreground-muted">总任务</div>
       </div>
-      <div class=":uno: rounded-lg bg-green-50 p-3 text-center">
-        <div class=":uno: text-2xl text-green-700 font-bold">{{ globalStats.success }}</div>
-        <div class=":uno: text-xs text-green-600">成功</div>
+      <div class=":uno: rounded-lg bg-success-soft p-3 text-center">
+        <div class=":uno: text-2xl text-success-strong font-bold">{{ globalStats.success }}</div>
+        <div class=":uno: text-xs text-success-strong">成功</div>
       </div>
-      <div class=":uno: rounded-lg bg-red-50 p-3 text-center">
-        <div class=":uno: text-2xl text-red-700 font-bold">{{ globalStats.failed }}</div>
-        <div class=":uno: text-xs text-red-600">失败</div>
+      <div class=":uno: rounded-lg bg-danger-soft p-3 text-center">
+        <div class=":uno: text-2xl text-danger-strong font-bold">{{ globalStats.failed }}</div>
+        <div class=":uno: text-xs text-danger-strong">失败</div>
       </div>
-      <div class=":uno: rounded-lg bg-blue-50 p-3 text-center">
-        <div class=":uno: text-2xl text-blue-700 font-bold">
+      <div class=":uno: rounded-lg bg-info-soft p-3 text-center">
+        <div class=":uno: text-2xl text-info-strong font-bold">
           {{ globalStats.running + globalStats.pending }}
         </div>
-        <div class=":uno: text-xs text-blue-600">待执行</div>
+        <div class=":uno: text-xs text-info-strong">待执行</div>
       </div>
     </div>
 
     <!-- 筛选器 -->
     <div
-      class=":uno: flex flex-wrap items-end gap-3 border border-gray-100 rounded-lg bg-gray-50/60 p-3"
+      class=":uno: flex flex-wrap items-end gap-3 border border-border rounded-lg bg-surface-subtle p-3"
     >
       <FormKit v-model="filterType" type="select" label="数据类型" :options="typeOptions" />
       <FormKit
@@ -169,14 +171,16 @@ watch(
           { label: '失败', value: 'failed' }
         ]"
       />
-      <div class=":uno: ml-auto text-sm text-gray-500">显示 {{ filteredTasks.length }} 个</div>
+      <div class=":uno: ml-auto text-sm text-foreground-muted">
+        显示 {{ filteredTasks.length }} 个
+      </div>
     </div>
 
     <!-- 虚拟列表 -->
-    <div ref="containerRef" class=":uno: h-80 overflow-auto border border-gray-200 rounded-lg">
+    <div ref="containerRef" class=":uno: h-80 overflow-auto border border-border rounded-lg">
       <!-- 表头 -->
       <div
-        class=":uno: sticky top-0 z-10 flex items-center border-b border-gray-200 bg-gray-50 px-4 py-2 text-xs text-gray-600 font-semibold"
+        class=":uno: sticky top-0 z-10 flex items-center border-b border-border bg-surface-subtle px-4 py-2 text-xs text-foreground-secondary font-semibold"
       >
         <div class=":uno: flex-1">任务名称</div>
         <div class=":uno: w-24 text-center">状态</div>
@@ -188,10 +192,10 @@ watch(
         <div
           v-for="virtualRow in virtualItems"
           :key="String(virtualRow.key)"
-          class=":uno: absolute left-0 w-full border-b border-gray-100 px-4"
+          class=":uno: absolute left-0 w-full border-b border-border px-4"
           :class="{
-            ':uno: bg-red-50/40': filteredTasks[virtualRow.index]?.status === 'failed',
-            ':uno: hover:bg-gray-50': filteredTasks[virtualRow.index]?.status !== 'failed'
+            ':uno: bg-danger-soft': filteredTasks[virtualRow.index]?.status === 'failed',
+            ':uno: hover:bg-surface-hover': filteredTasks[virtualRow.index]?.status !== 'failed'
           }"
           :style="{
             height: `${rowHeight}px`,
@@ -201,15 +205,10 @@ watch(
           <div v-if="filteredTasks[virtualRow.index]" class=":uno: h-full flex items-center gap-3">
             <div
               class=":uno: h-8 w-1.5 flex-shrink-0 rounded-full"
-              :class="{
-                ':uno: bg-red-500': filteredTasks[virtualRow.index].status === 'failed',
-                ':uno: bg-green-500': filteredTasks[virtualRow.index].status === 'success',
-                ':uno: bg-blue-500': filteredTasks[virtualRow.index].status === 'running',
-                ':uno: bg-gray-200': filteredTasks[virtualRow.index].status === 'pending'
-              }"
+              :class="statusMeta[filteredTasks[virtualRow.index].status].bar"
             />
             <div class=":uno: min-w-0 flex-1">
-              <div class=":uno: truncate text-sm text-gray-900 font-medium">
+              <div class=":uno: truncate text-sm text-foreground font-medium">
                 {{ filteredTasks[virtualRow.index].label }}
               </div>
               <p
@@ -217,23 +216,22 @@ watch(
                   filteredTasks[virtualRow.index].status === 'failed' &&
                   filteredTasks[virtualRow.index].error
                 "
-                class=":uno: mt-0.5 truncate text-xs text-red-600"
+                class=":uno: mt-0.5 truncate text-xs text-danger-strong"
               >
                 {{ filteredTasks[virtualRow.index].error }}
               </p>
             </div>
 
             <div class=":uno: w-24 px-2 text-center">
-              <span
-                class=":uno: inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium"
-                :class="statusMeta[filteredTasks[virtualRow.index].status].badge"
+              <VTag
+                :color="statusMeta[filteredTasks[virtualRow.index].status].color"
+                variant="soft"
+                size="sm"
+                dot
+                rounded
               >
-                <span
-                  class=":uno: h-1.5 w-1.5 rounded-full"
-                  :class="statusMeta[filteredTasks[virtualRow.index].status].dot"
-                />
                 {{ statusMeta[filteredTasks[virtualRow.index].status].label }}
-              </span>
+              </VTag>
             </div>
 
             <div class=":uno: w-24 px-2 text-center">

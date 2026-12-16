@@ -19,7 +19,7 @@ const emit = defineEmits<{
 
 <template>
   <div class=":uno: space-y-4">
-    <VAlert title="迁移提示" type="info" :closable="false" class=":uno: sheet">
+    <VAlert title="迁移提示" color="info" :closable="false">
       <template #description>
         <slot name="description" />
       </template>
@@ -37,11 +37,11 @@ const emit = defineEmits<{
 
     <slot name="extra-selectors" />
 
-    <div v-if="parsing" class=":uno: text-sm text-gray-600">
+    <div v-if="parsing" class=":uno: text-sm text-foreground-secondary">
       {{ parsingText || '正在解析数据...' }}
     </div>
 
-    <VAlert v-if="parseError" title="解析失败" type="error" :closable="false" class=":uno: sheet">
+    <VAlert v-if="parseError" title="解析失败" color="danger" :closable="false">
       <template #description>
         {{ parseError }}
       </template>

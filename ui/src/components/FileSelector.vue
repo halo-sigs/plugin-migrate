@@ -40,10 +40,10 @@ watch(
 
 <template>
   <div class=":uno: flex items-center gap-3">
-    <VButton type="secondary" @click="handleOpenFile">{{ buttonText || '选择文件' }}</VButton>
-    <span v-if="selectedFileName" class=":uno: text-sm text-gray-600">
+    <VButton color="neutral" @click="handleOpenFile">{{ buttonText || '选择文件' }}</VButton>
+    <span v-if="selectedFileName" class=":uno: text-sm text-foreground-secondary">
       已选择: {{ selectedFileName }}
     </span>
-    <span v-else class=":uno: text-sm text-gray-400"> 未选择文件 </span>
+    <span v-else class=":uno: text-sm text-foreground-subtle"> 未选择文件 </span>
   </div>
 </template>

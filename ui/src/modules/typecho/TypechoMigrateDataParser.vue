@@ -64,7 +64,9 @@ function openDocument() {
       </ol>
     </template>
     <template #actions>
-      <VButton ghost size="sm" type="default" @click="openDocument"> 查阅详细迁移文档 </VButton>
+      <VButton variant="ghost" size="sm" color="neutral" @click="openDocument">
+        查阅详细迁移文档
+      </VButton>
     </template>
   </MigrateSourceUploadCard>
 </template>

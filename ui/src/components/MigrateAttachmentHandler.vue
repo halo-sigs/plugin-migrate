@@ -191,9 +191,9 @@ defineExpose({
 <template>
   <div class=":uno: space-y-4">
     <!-- 本地附件 -->
-    <div v-if="hasLocal" class=":uno: border border-gray-200 rounded-lg bg-white p-4">
+    <div v-if="hasLocal" class=":uno: border border-border rounded-lg bg-surface p-4">
       <div class=":uno: mb-3 flex items-center gap-2">
-        <h4 class=":uno: text-sm text-gray-900 font-semibold">本地附件</h4>
+        <h4 class=":uno: text-sm text-foreground font-semibold">本地附件</h4>
         <VTag size="sm">{{ typeGroupCounts['LOCAL'] }} 个</VTag>
       </div>
 
@@ -205,8 +205,8 @@ defineExpose({
           class=":uno: flex flex-1 items-center gap-2 border rounded-md px-3 py-2 text-left text-sm transition-all"
           :class="
             localStrategy === 'upload'
-              ? ':uno: border-indigo-500 bg-indigo-50 text-indigo-900'
-              : ':uno: border-gray-200 bg-white text-gray-700 hover:border-gray-300'
+              ? ':uno: border-primary bg-primary-soft text-primary-strong'
+              : ':uno: border-border bg-surface text-foreground-secondary hover:border-border-strong'
           "
           @click="localStrategy = 'upload'"
         >
@@ -214,13 +214,13 @@ defineExpose({
             class=":uno: h-4 w-4 flex flex-shrink-0 items-center justify-center border rounded-full"
             :class="
               localStrategy === 'upload'
-                ? ':uno: border-indigo-500 bg-indigo-500'
-                : ':uno: border-gray-300'
+                ? ':uno: border-primary bg-primary'
+                : ':uno: border-border-strong'
             "
           >
             <span
               v-if="localStrategy === 'upload'"
-              class=":uno: h-1.5 w-1.5 rounded-full bg-white"
+              class=":uno: h-1.5 w-1.5 rounded-full bg-primary-foreground"
             />
           </span>
           <div>
@@ -235,8 +235,8 @@ defineExpose({
           class=":uno: flex flex-1 items-center gap-2 border rounded-md px-3 py-2 text-left text-sm transition-all"
           :class="
             localStrategy === 'manual'
-              ? ':uno: border-indigo-500 bg-indigo-50 text-indigo-900'
-              : ':uno: border-gray-200 bg-white text-gray-700 hover:border-gray-300'
+              ? ':uno: border-primary bg-primary-soft text-primary-strong'
+              : ':uno: border-border bg-surface text-foreground-secondary hover:border-border-strong'
           "
           @click="localStrategy = 'manual'"
         >
@@ -244,13 +244,13 @@ defineExpose({
             class=":uno: h-4 w-4 flex flex-shrink-0 items-center justify-center border rounded-full"
             :class="
               localStrategy === 'manual'
-                ? ':uno: border-indigo-500 bg-indigo-500'
-                : ':uno: border-gray-300'
+                ? ':uno: border-primary bg-primary'
+                : ':uno: border-border-strong'
             "
           >
             <span
               v-if="localStrategy === 'manual'"
-              class=":uno: h-1.5 w-1.5 rounded-full bg-white"
+              class=":uno: h-1.5 w-1.5 rounded-full bg-primary-foreground"
             />
           </span>
           <div>
@@ -263,13 +263,15 @@ defineExpose({
       <!-- 上传方案详情 -->
       <div
         v-if="allowLocalUpload && localStrategy === 'upload'"
-        class=":uno: mt-3 rounded-md bg-gray-50 p-3"
+        class=":uno: mt-3 rounded-md bg-surface-subtle p-3"
       >
-        <p class=":uno: mb-2 text-xs text-gray-600">{{ descriptions.localUploadHint }}</p>
+        <p class=":uno: mb-2 text-xs text-foreground-secondary">
+          {{ descriptions.localUploadHint }}
+        </p>
 
         <div class=":uno: flex flex-wrap items-center gap-2">
           <FileSelector folder button-text="选择文件夹" @fileChange="handleFolderChange" />
-          <span v-if="selectedFolderFiles" class=":uno: text-xs text-gray-600">
+          <span v-if="selectedFolderFiles" class=":uno: text-xs text-foreground-secondary">
             已选择 {{ selectedFolderFiles.length }} 个文件
           </span>
         </div>
@@ -278,9 +280,11 @@ defineExpose({
       <!-- 手动迁移详情 -->
       <div
         v-if="allowLocalManual && localStrategy === 'manual'"
-        class=":uno: mt-3 rounded-md bg-gray-50 p-3"
+        class=":uno: mt-3 rounded-md bg-surface-subtle p-3"
       >
-        <p class=":uno: mb-2 text-xs text-gray-600">{{ descriptions.localManualHint }}</p>
+        <p class=":uno: mb-2 text-xs text-foreground-secondary">
+          {{ descriptions.localManualHint }}
+        </p>
         <FormKit
           v-if="localPolicyOptions.length"
           :model-value="attachmentPolicies.LOCAL"
@@ -289,21 +293,21 @@ defineExpose({
           :options="localPolicyOptions"
           @update:model-value="(v: string) => (attachmentPolicies.LOCAL = v)"
         />
-        <VAlert v-else type="warning" title="警告" :closable="false">
+        <VAlert v-else color="warning" title="警告" :closable="false">
           <template #description> 当前没有可用的本地存储策略，请先创建一个。 </template>
         </VAlert>
       </div>
     </div>
 
     <!-- 云存储附件 -->
-    <div v-if="hasRemote" class=":uno: border border-gray-200 rounded-lg bg-white p-4">
+    <div v-if="hasRemote" class=":uno: border border-border rounded-lg bg-surface p-4">
       <div class=":uno: mb-3 flex items-center gap-2">
-        <h4 class=":uno: text-sm text-gray-900 font-semibold">云存储附件</h4>
+        <h4 class=":uno: text-sm text-foreground font-semibold">云存储附件</h4>
       </div>
 
       <VAlert
         v-if="!activatedPluginNames.includes('PluginS3ObjectStorage')"
-        type="warning"
+        color="warning"
         title="警告"
         :closable="false"
         class=":uno: mb-3"
@@ -313,22 +317,22 @@ defineExpose({
           <a
             href="https://halo.run/store/apps/app-Qxhpp"
             target="_blank"
-            class=":uno: text-indigo-600 hover:underline"
+            class=":uno: text-link hover:underline"
             >前往安装</a
           >。
         </template>
       </VAlert>
 
-      <VAlert v-else type="info" :closable="false" class=":uno: mb-3">
+      <VAlert v-else color="info" :closable="false" class=":uno: mb-3">
         <template #description>
           为每种云存储类型选择对应的存储策略，系统会创建 attachments 数据记录，不移动远程文件。
         </template>
       </VAlert>
 
       <div class=":uno: grid grid-cols-1 gap-3 md:grid-cols-2">
-        <div v-for="type in remoteTypes" :key="type" class=":uno: rounded-md bg-gray-50 p-3">
+        <div v-for="type in remoteTypes" :key="type" class=":uno: rounded-md bg-surface-subtle p-3">
           <div class=":uno: mb-1.5 flex items-center justify-between">
-            <span class=":uno: text-sm text-gray-700 font-medium">{{ type }}</span>
+            <span class=":uno: text-sm text-foreground-secondary font-medium">{{ type }}</span>
             <VTag size="sm">{{ typeGroupCounts[type] }} 个</VTag>
           </div>
           <FormKit
@@ -343,7 +347,7 @@ defineExpose({
     </div>
 
     <!-- 无附件 -->
-    <VAlert v-if="!hasLocal && !hasRemote" type="info" title="提示" :closable="false">
+    <VAlert v-if="!hasLocal && !hasRemote" color="info" title="提示" :closable="false">
       <template #description> 当前数据中不包含附件，可以直接开始迁移。 </template>
     </VAlert>
   </div>

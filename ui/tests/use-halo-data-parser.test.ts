@@ -1,5 +1,5 @@
 import { useHaloDataParser } from '@/modules/halo/use-halo-data-parser'
-import { describe, expect, it } from '@rstest/core'
+import { describe, expect, it } from 'vitest'
 import { createHaloExportFile } from './fixtures/provider-fixtures'
 
 describe('useHaloDataParser', () => {

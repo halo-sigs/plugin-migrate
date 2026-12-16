@@ -13,7 +13,7 @@ import {
   parseTypechoComments,
   useTypechoDataParser
 } from '@/modules/typecho/use-typecho-data-parser'
-import { describe, expect, it } from '@rstest/core'
+import { describe, expect, it } from 'vitest'
 import { createTypechoBackupFile } from './fixtures/provider-fixtures'
 
 function createUser(overrides: Partial<TypechoUser> = {}): TypechoUser {

@@ -1,5 +1,5 @@
 import { sanitizeGhostHtml, useGhostDataParser } from '@/modules/ghost/use-ghost-data-parser'
-import { describe, expect, it } from '@rstest/core'
+import { describe, expect, it } from 'vitest'
 import { createGhostExport, createGhostExportFile } from './fixtures/provider-fixtures'
 
 describe('ghost parser helpers', () => {

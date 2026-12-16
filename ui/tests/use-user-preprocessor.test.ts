@@ -1,7 +1,7 @@
 import { useUserPreprocessor } from '@/composables/use-user-preprocessor'
 import type { MigrateData, MigrateSourceUser } from '@/types'
 import { consoleApiClient } from '@halo-dev/api-client'
-import { beforeEach, describe, expect, it } from '@rstest/core'
+import { beforeEach, describe, expect, it } from 'vitest'
 
 function createMockFn() {
   const fn = (...args: any[]) => {
@@ -278,8 +278,7 @@ describe('useUserPreprocessor', () => {
       createUserRequest: expect.objectContaining({
         name: 'author',
         email: 'author@example.com',
-        displayName: 'Author One',
-        roles: ['guest']
+        displayName: 'Author One'
       })
     })
     expect(data.posts?.map((post) => post.postRequest.post.spec.owner)).toEqual([

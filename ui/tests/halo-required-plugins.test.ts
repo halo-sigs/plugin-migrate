@@ -1,5 +1,5 @@
 import { getMissingHaloPlugins } from '@/modules/halo/halo-required-plugins'
-import { describe, expect, it } from '@rstest/core'
+import { describe, expect, it } from 'vitest'
 
 describe('getMissingHaloPlugins', () => {
   it('returns only plugins required by the parsed halo data and not yet activated', () => {

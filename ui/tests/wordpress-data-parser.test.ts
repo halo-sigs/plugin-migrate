@@ -3,7 +3,7 @@ import {
   sanitizeWordPressHtml,
   useWordPressDataParser
 } from '@/modules/wordpress/use-wordpress-data-parser'
-import { describe, expect, it } from '@rstest/core'
+import { describe, expect, it } from 'vitest'
 import { createWordPressWxr, createWordPressWxrFile } from './fixtures/provider-fixtures'
 
 function createAttachmentItem(overrides: Record<string, unknown> = {}) {

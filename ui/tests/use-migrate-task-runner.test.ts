@@ -1,7 +1,7 @@
 import { useMigrateTaskRunner } from '@/composables/use-migrate-task-runner'
 import type { MigrateData, MigrateTaskItem } from '@/types'
 import { Dialog } from '@halo-dev/components'
-import { afterEach, beforeEach, describe, expect, it } from '@rstest/core'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createApp, defineComponent, ref } from 'vue'
 
 const originalDialogSuccess = Dialog.success

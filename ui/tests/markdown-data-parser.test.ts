@@ -8,7 +8,7 @@ import {
   parseMarkdownFrontmatter
 } from '@/modules/markdown/markdown-frontmatter'
 import { useMarkdownDataParser } from '@/modules/markdown/use-markdown-data-parser'
-import { describe, expect, it } from '@rstest/core'
+import { describe, expect, it } from 'vitest'
 
 function createMarkdownFile(name: string, content: string, relativePath?: string) {
   const file = new File([content], name, { type: 'text/markdown' })

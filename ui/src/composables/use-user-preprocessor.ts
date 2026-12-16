@@ -174,7 +174,6 @@ export function useUserPreprocessor() {
             name: userName,
             email,
             displayName: sourceUser.displayName,
-            roles: ['guest'],
             password: generatePassword(),
             avatar: sourceUser.avatar,
             bio: sourceUser.bio

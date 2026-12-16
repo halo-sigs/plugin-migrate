@@ -2,3 +2,4 @@ onlyBuiltDependencies:
   - core-js
   - esbuild
   - vue-demi
+blockExoticSubdeps: false

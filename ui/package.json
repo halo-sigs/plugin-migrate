@@ -13,10 +13,10 @@
     "type-check": "vue-tsc --build"
   },
   "dependencies": {
-    "@halo-dev/api-client": "https://pkg.pr.new/halo-dev/halo/@halo-dev/api-client@5d7a825",
-    "@halo-dev/components": "https://pkg.pr.new/halo-dev/halo/@halo-dev/components@5d7a825",
-    "@halo-dev/design-tokens": "https://pkg.pr.new/halo-dev/halo/@halo-dev/design-tokens@5d7a825",
-    "@halo-dev/ui-shared": "https://pkg.pr.new/halo-dev/halo/@halo-dev/ui-shared@5d7a825",
+    "@halo-dev/api-client": "^2.28.0",
+    "@halo-dev/components": "^2.28.0",
+    "@halo-dev/design-tokens": "^2.28.0",
+    "@halo-dev/ui-shared": "^2.28.0",
     "@tanstack/vue-query": "^4.43.0",
     "@tanstack/vue-virtual": "^3.13.35",
     "@vueuse/core": "^14.4.0",
@@ -35,7 +35,7 @@
     "yaml": "^2.8.1"
   },
   "devDependencies": {
-    "@halo-dev/ui-plugin-bundler-kit": "https://pkg.pr.new/halo-dev/halo/@halo-dev/ui-plugin-bundler-kit@5d7a825",
+    "@halo-dev/ui-plugin-bundler-kit": "^2.28.0",
     "@iconify-json/solar": "^1.2.18",
     "@tsconfig/node24": "^24.0.6",
     "@types/jsdom": "^28.0.3",

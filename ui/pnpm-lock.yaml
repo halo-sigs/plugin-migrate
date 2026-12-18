@@ -9,17 +9,17 @@ importers:
   .:
     dependencies:
       '@halo-dev/api-client':
-        specifier: https://pkg.pr.new/halo-dev/halo/@halo-dev/api-client@5d7a825
-        version: https://pkg.pr.new/halo-dev/halo/@halo-dev/api-client@5d7a825(axios@1.22.0)
+        specifier: ^2.28.0
+        version: 2.28.0(axios@1.22.0)
       '@halo-dev/components':
-        specifier: https://pkg.pr.new/halo-dev/halo/@halo-dev/components@5d7a825
-        version: https://pkg.pr.new/halo-dev/halo/@halo-dev/components@5d7a825(vue-router@5.6.1(@rsbuild/core@1.7.1)(@rspack/core@1.7.0(@swc/helpers@0.5.21))(@vue/compiler-sfc@3.5.47)(rolldown@1.5.0)(rollup@4.18.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))(vue@3.5.47(typescript@6.0.3))(webpack@5.99.9))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^2.28.0
+        version: 2.28.0(vue-router@5.6.1(@rsbuild/core@1.7.1)(@rspack/core@1.7.0(@swc/helpers@0.5.21))(@vue/compiler-sfc@3.5.47)(rolldown@1.5.0)(rollup@4.18.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))(vue@3.5.47(typescript@6.0.3))(webpack@5.99.9))(vue@3.5.47(typescript@6.0.3))
       '@halo-dev/design-tokens':
-        specifier: https://pkg.pr.new/halo-dev/halo/@halo-dev/design-tokens@5d7a825
-        version: https://pkg.pr.new/halo-dev/halo/@halo-dev/design-tokens@5d7a825
+        specifier: ^2.28.0
+        version: 2.28.0
       '@halo-dev/ui-shared':
-        specifier: https://pkg.pr.new/halo-dev/halo/@halo-dev/ui-shared@5d7a825
-        version: https://pkg.pr.new/halo-dev/halo/@halo-dev/ui-shared@5d7a825(@tiptap/pm@3.35.0)(axios@1.22.0)(vue-router@5.6.1(@rsbuild/core@1.7.1)(@rspack/core@1.7.0(@swc/helpers@0.5.21))(@vue/compiler-sfc@3.5.47)(rolldown@1.5.0)(rollup@4.18.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))(vue@3.5.47(typescript@6.0.3))(webpack@5.99.9))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^2.28.0
+        version: 2.28.0(@tiptap/pm@3.35.0)(axios@1.22.0)(vue-router@5.6.1(@rsbuild/core@1.7.1)(@rspack/core@1.7.0(@swc/helpers@0.5.21))(@vue/compiler-sfc@3.5.47)(rolldown@1.5.0)(rollup@4.18.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))(vue@3.5.47(typescript@6.0.3))(webpack@5.99.9))(vue@3.5.47(typescript@6.0.3))
       '@tanstack/vue-query':
         specifier: ^4.43.0
         version: 4.44.0(vue@3.5.47(typescript@6.0.3))
@@ -70,8 +70,8 @@ importers:
         version: 2.8.1
     devDependencies:
       '@halo-dev/ui-plugin-bundler-kit':
-        specifier: https://pkg.pr.new/halo-dev/halo/@halo-dev/ui-plugin-bundler-kit@5d7a825
-        version: https://pkg.pr.new/halo-dev/halo/@halo-dev/ui-plugin-bundler-kit@5d7a825(@rsbuild/core@1.7.1)(@rsbuild/plugin-vue@1.0.7(@rsbuild/core@1.7.1)(@vue/compiler-sfc@3.5.47)(vue@3.5.47(typescript@6.0.3)))(@vitejs/plugin-vue@6.1.1(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))(vue@3.5.47(typescript@6.0.3)))(axios@1.22.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))
+        specifier: ^2.28.0
+        version: 2.28.0(@rsbuild/core@1.7.1)(@rsbuild/plugin-vue@1.0.7(@rsbuild/core@1.7.1)(@vue/compiler-sfc@3.5.47)(vue@3.5.47(typescript@6.0.3)))(@vitejs/plugin-vue@6.1.1(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))(vue@3.5.47(typescript@6.0.3)))(axios@1.22.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))
       '@iconify-json/solar':
         specifier: ^1.2.18
         version: 1.2.18
@@ -282,32 +282,22 @@ packages:
     peerDependencies:
       vue: '>=3.3.0'
 
-  '@halo-dev/api-client@https://pkg.pr.new/halo-dev/halo/@halo-dev/api-client@5d7a825':
-    resolution: {tarball: https://pkg.pr.new/halo-dev/halo/@halo-dev/api-client@5d7a825}
-    version: 2.28.0
+  '@halo-dev/api-client@2.28.0':
+    resolution: {integrity: sha512-eDPGrovKA5eZ1WyN/d0pVb3dH1qunlsES1Y9Og0X3o8t+7pQnm0zrIvFicycObo1G3gb45v036aLsXySom6QOg==}
     peerDependencies:
       axios: ^1.16.0
 
-  '@halo-dev/api-client@https://pkg.pr.new/halo-dev/halo/@halo-dev/api-client@5d7a825cfcd4e935ea0919ee6c87ec3a396d656f':
-    resolution: {tarball: https://pkg.pr.new/halo-dev/halo/@halo-dev/api-client@5d7a825cfcd4e935ea0919ee6c87ec3a396d656f}
-    version: 2.28.0
-    peerDependencies:
-      axios: ^1.16.0
-
-  '@halo-dev/components@https://pkg.pr.new/halo-dev/halo/@halo-dev/components@5d7a825':
-    resolution: {tarball: https://pkg.pr.new/halo-dev/halo/@halo-dev/components@5d7a825}
-    version: 2.28.0
+  '@halo-dev/components@2.28.0':
+    resolution: {integrity: sha512-6PWhwFuc28llHUh3moh9EQ688paLkN5l1r28T86eMNXKGOi98pL51fztX46zZLz4Cb/bFWoUFBaAWN96a0zc3A==}
     peerDependencies:
       vue: ^3.5.x
       vue-router: ~5.6.1
 
-  '@halo-dev/design-tokens@https://pkg.pr.new/halo-dev/halo/@halo-dev/design-tokens@5d7a825':
-    resolution: {tarball: https://pkg.pr.new/halo-dev/halo/@halo-dev/design-tokens@5d7a825}
-    version: 2.28.0
+  '@halo-dev/design-tokens@2.28.0':
+    resolution: {integrity: sha512-cRmVOUR02VztRcsYxbueHZ/uRbFVR7KbtLaoe4TG5bWvPvYvR/PMoJuVOOWllhLAqfOPE6YFx98DtIvc0qNR/g==}
 
-  '@halo-dev/ui-plugin-bundler-kit@https://pkg.pr.new/halo-dev/halo/@halo-dev/ui-plugin-bundler-kit@5d7a825':
-    resolution: {tarball: https://pkg.pr.new/halo-dev/halo/@halo-dev/ui-plugin-bundler-kit@5d7a825}
-    version: 2.28.0
+  '@halo-dev/ui-plugin-bundler-kit@2.28.0':
+    resolution: {integrity: sha512-p8vlnCvbyhGYJJmwXwTk33FwqGPUDVMqmX5pgqD+o707BdCZzjccf1w5IDUAQbs489bHEA/9GoIRQuuR9g6xSg==}
     engines: {node: ^18.0.0 || >=20.0.0}
     peerDependencies:
       '@rsbuild/core': ^1.0.0 || ^2.0.0
@@ -324,9 +314,8 @@ packages:
       vite:
         optional: true
 
-  '@halo-dev/ui-shared@https://pkg.pr.new/halo-dev/halo/@halo-dev/ui-shared@5d7a825':
-    resolution: {tarball: https://pkg.pr.new/halo-dev/halo/@halo-dev/ui-shared@5d7a825}
-    version: 2.28.0
+  '@halo-dev/ui-shared@2.28.0':
+    resolution: {integrity: sha512-JaiuUd7s+F5ZwHUMjYHIEUXq6kdmxc3m86xNIV+AN76tq5bP0fAyObRUPhHan+JUWNvdeZsVjGAXcmxVwvDcZQ==}
     peerDependencies:
       vue: ^3.5.x
       vue-router: ~5.6.1
@@ -3275,30 +3264,26 @@ snapshots:
       '@floating-ui/utils': 0.2.12
       vue: 3.5.47(typescript@6.0.3)
 
-  '@halo-dev/api-client@https://pkg.pr.new/halo-dev/halo/@halo-dev/api-client@5d7a825(axios@1.22.0)':
+  '@halo-dev/api-client@2.28.0(axios@1.22.0)':
     dependencies:
       axios: 1.22.0
       qs: 6.17.2
 
-  '@halo-dev/api-client@https://pkg.pr.new/halo-dev/halo/@halo-dev/api-client@5d7a825cfcd4e935ea0919ee6c87ec3a396d656f(axios@1.22.0)':
-    dependencies:
-      axios: 1.22.0
-      qs: 6.17.2
-
-  '@halo-dev/components@https://pkg.pr.new/halo-dev/halo/@halo-dev/components@5d7a825(vue-router@5.6.1(@rsbuild/core@1.7.1)(@rspack/core@1.7.0(@swc/helpers@0.5.21))(@vue/compiler-sfc@3.5.47)(rolldown@1.5.0)(rollup@4.18.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))(vue@3.5.47(typescript@6.0.3))(webpack@5.99.9))(vue@3.5.47(typescript@6.0.3))':
+  '@halo-dev/components@2.28.0(vue-router@5.6.1(@rsbuild/core@1.7.1)(@rspack/core@1.7.0(@swc/helpers@0.5.21))(@vue/compiler-sfc@3.5.47)(rolldown@1.5.0)(rollup@4.18.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))(vue@3.5.47(typescript@6.0.3))(webpack@5.99.9))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@internationalized/date': 3.12.4
       '@tanstack/vue-table': 9.3.1(vue@3.5.47(typescript@6.0.3))
       '@tanstack/vue-virtual': 3.14.1(vue@3.5.47(typescript@6.0.3))
+      '@vueuse/core': 14.4.0(vue@3.5.47(typescript@6.0.3))
       reka-ui: 2.12.0(vue@3.5.47(typescript@6.0.3))
       vue: 3.5.47(typescript@6.0.3)
       vue-router: 5.6.1(@rsbuild/core@1.7.1)(@rspack/core@1.7.0(@swc/helpers@0.5.21))(@vue/compiler-sfc@3.5.47)(rolldown@1.5.0)(rollup@4.18.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))(vue@3.5.47(typescript@6.0.3))(webpack@5.99.9)
 
-  '@halo-dev/design-tokens@https://pkg.pr.new/halo-dev/halo/@halo-dev/design-tokens@5d7a825': {}
+  '@halo-dev/design-tokens@2.28.0': {}
 
-  '@halo-dev/ui-plugin-bundler-kit@https://pkg.pr.new/halo-dev/halo/@halo-dev/ui-plugin-bundler-kit@5d7a825(@rsbuild/core@1.7.1)(@rsbuild/plugin-vue@1.0.7(@rsbuild/core@1.7.1)(@vue/compiler-sfc@3.5.47)(vue@3.5.47(typescript@6.0.3)))(@vitejs/plugin-vue@6.1.1(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))(vue@3.5.47(typescript@6.0.3)))(axios@1.22.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))':
+  '@halo-dev/ui-plugin-bundler-kit@2.28.0(@rsbuild/core@1.7.1)(@rsbuild/plugin-vue@1.0.7(@rsbuild/core@1.7.1)(@vue/compiler-sfc@3.5.47)(vue@3.5.47(typescript@6.0.3)))(@vitejs/plugin-vue@6.1.1(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))(vue@3.5.47(typescript@6.0.3)))(axios@1.22.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))':
     dependencies:
-      '@halo-dev/api-client': https://pkg.pr.new/halo-dev/halo/@halo-dev/api-client@5d7a825cfcd4e935ea0919ee6c87ec3a396d656f(axios@1.22.0)
+      '@halo-dev/api-client': 2.28.0(axios@1.22.0)
       es-module-lexer: 2.3.2
       exsolve: 1.3.1
       js-yaml: 4.3.3
@@ -3312,9 +3297,9 @@ snapshots:
     transitivePeerDependencies:
       - axios
 
-  '@halo-dev/ui-shared@https://pkg.pr.new/halo-dev/halo/@halo-dev/ui-shared@5d7a825(@tiptap/pm@3.35.0)(axios@1.22.0)(vue-router@5.6.1(@rsbuild/core@1.7.1)(@rspack/core@1.7.0(@swc/helpers@0.5.21))(@vue/compiler-sfc@3.5.47)(rolldown@1.5.0)(rollup@4.18.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))(vue@3.5.47(typescript@6.0.3))(webpack@5.99.9))(vue@3.5.47(typescript@6.0.3))':
+  '@halo-dev/ui-shared@2.28.0(@tiptap/pm@3.35.0)(axios@1.22.0)(vue-router@5.6.1(@rsbuild/core@1.7.1)(@rspack/core@1.7.0(@swc/helpers@0.5.21))(@vue/compiler-sfc@3.5.47)(rolldown@1.5.0)(rollup@4.18.0)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(terser@5.43.0)(yaml@2.8.1))(vue@3.5.47(typescript@6.0.3))(webpack@5.99.9))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
-      '@halo-dev/api-client': https://pkg.pr.new/halo-dev/halo/@halo-dev/api-client@5d7a825cfcd4e935ea0919ee6c87ec3a396d656f(axios@1.22.0)
+      '@halo-dev/api-client': 2.28.0(axios@1.22.0)
       '@tiptap/core': 3.35.0(@tiptap/pm@3.35.0)
       mitt: 3.0.1
       vue: 3.5.47(typescript@6.0.3)

@@ -12,7 +12,7 @@ import type {
   ProviderParserExpose
 } from '@/types'
 import { consoleApiClient, type PluginList, type User } from '@halo-dev/api-client'
-import { Dialog, VAlert, VButton, VPageHeader } from '@halo-dev/components'
+import { Dialog, VAlert, VButton, VCard, VPageHeader } from '@halo-dev/components'
 import { computed, onMounted, ref, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import SolarTransferHorizontalBoldDuotone from '~icons/solar/transfer-horizontal-bold-duotone'
@@ -163,52 +163,59 @@ onBeforeRouteLeave((to, from, next) => {
       <SolarTransferHorizontalBoldDuotone v-else class=":uno: mr-2 self-center" />
     </template>
     <template #actions>
-      <VButton type="secondary" @click="handleBackToSelect">重新选择平台</VButton>
+      <VButton color="neutral" @click="handleBackToSelect">重新选择平台</VButton>
     </template>
   </VPageHeader>
 
   <div class=":uno: m-4 flex flex-1 flex-col gap-5">
     <div class=":uno: mx-auto max-w-3xl w-full flex items-center justify-center gap-4 py-2">
-      <div class=":uno: flex items-center gap-2 text-sm text-gray-400 font-medium">
+      <div
+        class=":uno: flex items-center gap-2 whitespace-nowrap text-sm text-foreground-subtle font-medium"
+      >
         <span
-          class=":uno: h-6 w-6 flex items-center justify-center rounded-full bg-gray-100 text-xs"
+          class=":uno: h-6 w-6 flex items-center justify-center rounded-full bg-surface-muted text-xs"
           >1</span
         >
         <span>选择平台</span>
       </div>
-      <div class=":uno: w-8 self-center border-t border-gray-300 border-dashed" />
+      <div class=":uno: w-8 self-center border-t border-border-strong border-dashed" />
       <div
-        class=":uno: flex items-center gap-2 text-sm font-medium"
-        :class="parsedData ? ':uno: text-gray-400' : ':uno: text-gray-900'"
+        class=":uno: flex items-center gap-2 whitespace-nowrap text-sm font-medium"
+        :class="parsedData ? ':uno: text-foreground-subtle' : ':uno: text-foreground'"
       >
         <span
           class=":uno: h-6 w-6 flex items-center justify-center rounded-full text-xs"
-          :class="parsedData ? ':uno: bg-gray-100' : ':uno: bg-gray-900 text-white'"
+          :class="
+            parsedData
+              ? ':uno: bg-surface-muted'
+              : ':uno: bg-primary text-primary-foreground'
+          "
           >2</span
         >
         <span>上传数据</span>
       </div>
-      <div class=":uno: w-8 self-center border-t border-gray-300 border-dashed" />
+      <div class=":uno: w-8 self-center border-t border-border-strong border-dashed" />
       <div
-        class=":uno: flex items-center gap-2 text-sm font-medium"
-        :class="preparedData ? ':uno: text-indigo-600' : ':uno: text-gray-400'"
+        class=":uno: flex items-center gap-2 whitespace-nowrap text-sm font-medium"
+        :class="preparedData ? ':uno: text-primary-strong' : ':uno: text-foreground-subtle'"
       >
         <span
           class=":uno: h-6 w-6 flex items-center justify-center rounded-full text-xs"
-          :class="preparedData ? ':uno: bg-indigo-100' : ':uno: bg-gray-100'"
+          :class="preparedData ? ':uno: bg-primary-soft' : ':uno: bg-surface-muted'"
           >3</span
         >
         <span>开始迁移</span>
       </div>
     </div>
 
-    <div
+    <VCard
       v-if="!showTasks"
-      class=":uno: mx-auto max-w-3xl w-full rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200"
+      body-class="p-6"
+      class=":uno: mx-auto max-w-3xl w-full"
     >
       <div class=":uno: mb-4 flex items-center gap-3">
         <div
-          class=":uno: h-8 w-8 flex items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+          class=":uno: h-8 w-8 flex items-center justify-center rounded-lg bg-primary-soft text-primary-strong"
         >
           <svg
             class=":uno: h-4 w-4"
@@ -232,29 +239,25 @@ onBeforeRouteLeave((to, from, next) => {
           v-model:data="providerData"
         />
 
-        <div
-          v-if="parsedData && dataSummaryItems.length > 0"
-          class=":uno: border border-gray-200 rounded-lg bg-white p-4"
-        >
-          <h3 class=":uno: mb-2 text-sm text-gray-900 font-semibold">数据概览</h3>
+        <VCard v-if="parsedData && dataSummaryItems.length > 0" variant="soft" body-class="p-4">
+          <h3 class=":uno: mb-2 text-sm text-foreground font-semibold">数据概览</h3>
           <div class=":uno: flex flex-wrap gap-2">
             <div
               v-for="item in dataSummaryItems"
               :key="item.key"
-              class=":uno: flex items-center gap-2 border border-gray-200 rounded-md px-2.5 py-1.5 text-sm"
+              class=":uno: flex items-center gap-2 border border-border rounded-md px-2.5 py-1.5 text-sm"
             >
-              <span class=":uno: text-gray-500">{{ item.label }}</span>
-              <span class=":uno: text-gray-900 font-semibold">{{ item.count }}</span>
+              <span class=":uno: text-foreground-muted">{{ item.label }}</span>
+              <span class=":uno: text-foreground font-semibold">{{ item.count }}</span>
             </div>
           </div>
-        </div>
+        </VCard>
 
         <VAlert
           v-if="missingHaloPlugins.length > 0"
-          type="warning"
+          color="warning"
           title="缺少必要插件"
           :closable="false"
-          class=":uno: sheet"
         >
           <template #description>
             <div class=":uno: text-sm space-y-1">
@@ -265,7 +268,7 @@ onBeforeRouteLeave((to, from, next) => {
                   <a
                     :href="plugin.storeUrl"
                     target="_blank"
-                    class=":uno: text-indigo-600 hover:underline"
+                    class=":uno: text-link hover:underline"
                   >
                     前往安装
                   </a>
@@ -276,7 +279,7 @@ onBeforeRouteLeave((to, from, next) => {
         </VAlert>
 
         <div v-if="parsedData?.attachments && parsedData.attachments.length > 0">
-          <h3 class=":uno: mb-2 text-sm text-gray-900 font-semibold">附件存储策略</h3>
+          <h3 class=":uno: mb-2 text-sm text-foreground font-semibold">附件存储策略</h3>
           <MigrateAttachmentHandler
             ref="attachmentHandlerRef"
             :data="parsedData"
@@ -288,7 +291,7 @@ onBeforeRouteLeave((to, from, next) => {
 
         <div class=":uno: flex items-center justify-end pt-2">
           <VButton
-            type="primary"
+            color="primary"
             :disabled="
               !!(
                 !parsedData ||
@@ -303,16 +306,17 @@ onBeforeRouteLeave((to, from, next) => {
           </VButton>
         </div>
       </div>
-    </div>
+    </VCard>
 
-    <div
+    <VCard
       v-if="preparedData && showTasks"
-      class=":uno: mx-auto max-w-5xl w-full flex-1 rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200"
+      body-class="p-6"
+      class=":uno: mx-auto max-w-5xl w-full flex-1"
     >
       <div class=":uno: mb-5 flex flex-wrap items-center justify-between gap-4">
         <div class=":uno: flex items-center gap-3">
           <div
-            class=":uno: h-8 w-8 flex items-center justify-center rounded-lg bg-green-50 text-green-600"
+            class=":uno: h-8 w-8 flex items-center justify-center rounded-lg bg-success-soft text-success-strong"
           >
             <svg
               class=":uno: h-4 w-4"
@@ -326,7 +330,9 @@ onBeforeRouteLeave((to, from, next) => {
           </div>
           <div>
             <h2 class=":uno: text-lg font-semibold">迁移任务</h2>
-            <p class=":uno: text-sm text-gray-500">共 {{ allTasks.length }} 个任务，准备就绪</p>
+            <p class=":uno: text-sm text-foreground-muted">
+              共 {{ allTasks.length }} 个任务，准备就绪
+            </p>
           </div>
         </div>
         <div class=":uno: flex gap-2">
@@ -334,7 +340,7 @@ onBeforeRouteLeave((to, from, next) => {
             全部重试
           </VButton>
           <VButton
-            type="primary"
+            color="primary"
             :loading="importLoading"
             :disabled="!taskGroups.length || importLoading"
             @click="handleImport"
@@ -349,6 +355,6 @@ onBeforeRouteLeave((to, from, next) => {
         :loading="importLoading"
         @retry="handleRetryTask"
       />
-    </div>
+    </VCard>
   </div>
 </template>

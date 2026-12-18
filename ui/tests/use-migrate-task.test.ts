@@ -1,6 +1,6 @@
 import { useMigrateTask } from '@/composables/use-migrate-task'
 import type { MigrateData } from '@/types'
-import { describe, expect, it } from '@rstest/core'
+import { describe, expect, it } from 'vitest'
 
 describe('useMigrateTask', () => {
   it('declares parent dependencies for direct and nested replies', () => {

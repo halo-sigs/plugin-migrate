@@ -3,7 +3,7 @@ import {
   normalizePath,
   normalizeUrl
 } from '@/composables/use-attachment-preprocessor'
-import { describe, expect, it } from '@rstest/core'
+import { describe, expect, it } from 'vitest'
 
 function createFile(name: string, relativePath?: string) {
   const file = new File(['content'], name, { type: 'image/png' })

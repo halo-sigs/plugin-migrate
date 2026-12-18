@@ -509,6 +509,8 @@ export function useWordPressDataParser(file: File): useWordPressDataParserReturn
               const children: string[] = []
               const metas = item?.['wp:postmeta'] || []
               const targetRef: Ref = {
+                group: '',
+                kind: '',
                 name: ''
               }
               let href = ''

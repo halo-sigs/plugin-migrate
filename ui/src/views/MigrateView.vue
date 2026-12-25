@@ -9,7 +9,7 @@ import type {
   AttachmentHandlerExpose,
   MigrateTaskItem,
   Provider,
-  ProviderParserExpose
+  ProviderParserExpose,
 } from '@/types'
 import { consoleApiClient, type PluginList, type User } from '@halo-dev/api-client'
 import { Dialog, VAlert, VButton, VCard, VPageHeader } from '@halo-dev/components'
@@ -36,7 +36,7 @@ const {
   dataSummaryItems,
   confirmPreparation,
   setParsedData,
-  resetAll
+  resetAll,
 } = useMigratePreparation(activeProvider, currentUser)
 
 const { importLoading, isImportStarted, allTasks, hasFailedTasks, runImport, retryAll, retryTask } =
@@ -46,7 +46,7 @@ const providerData = computed({
   get: () => parsedData.value,
   set: (value) => {
     setParsedData(value)
-  }
+  },
 })
 
 const missingHaloPlugins = computed(() => {
@@ -73,14 +73,14 @@ watch(
 
     activeProvider.value = provider
   },
-  { immediate: true }
+  { immediate: true },
 )
 
 onMounted(async () => {
   const { data }: { data: PluginList } = await consoleApiClient.plugin.plugin.listPlugins({
     enabled: true,
     size: 0,
-    page: 0
+    page: 0,
   })
   activatedPluginNames.value =
     data.items
@@ -112,7 +112,7 @@ const handleBackToSelect = () => {
   if (importLoading.value) {
     Dialog.warning({
       title: '数据正在导入中',
-      description: '数据正在导入中，请勿离开此页面。'
+      description: '数据正在导入中，请勿离开此页面。',
     })
     return
   }
@@ -125,7 +125,7 @@ const handleImport = async () => {
     data: preparedData.value,
     attachmentFiles: selectedFolderFiles.value,
     localStrategy: localStrategy.value,
-    currentUser: currentUser.value
+    currentUser: currentUser.value,
   })
 }
 
@@ -141,7 +141,7 @@ onBeforeRouteLeave((to, from, next) => {
   if (importLoading.value) {
     Dialog.warning({
       title: '数据正在导入中',
-      description: '数据正在导入中，请勿关闭或刷新此页面。'
+      description: '数据正在导入中，请勿关闭或刷新此页面。',
     })
     next(false)
     return
@@ -157,10 +157,10 @@ onBeforeRouteLeave((to, from, next) => {
       <img
         v-if="activeProvider?.icon"
         :src="activeProvider.icon"
-        class=":uno: mr-2 h-6 w-6 rounded"
+        class=":uno: h-6 w-6 rounded"
         alt=""
       />
-      <SolarTransferHorizontalBoldDuotone v-else class=":uno: mr-2 self-center" />
+      <SolarTransferHorizontalBoldDuotone v-else />
     </template>
     <template #actions>
       <VButton color="neutral" @click="handleBackToSelect">重新选择平台</VButton>
@@ -186,9 +186,7 @@ onBeforeRouteLeave((to, from, next) => {
         <span
           class=":uno: h-6 w-6 flex items-center justify-center rounded-full text-xs"
           :class="
-            parsedData
-              ? ':uno: bg-surface-muted'
-              : ':uno: bg-primary text-primary-foreground'
+            parsedData ? ':uno: bg-surface-muted' : ':uno: bg-primary text-primary-foreground'
           "
           >2</span
         >
@@ -208,11 +206,7 @@ onBeforeRouteLeave((to, from, next) => {
       </div>
     </div>
 
-    <VCard
-      v-if="!showTasks"
-      body-class="p-6"
-      class=":uno: mx-auto max-w-3xl w-full"
-    >
+    <VCard v-if="!showTasks" body-class="p-6" class=":uno: mx-auto max-w-3xl w-full">
       <div class=":uno: mb-4 flex items-center gap-3">
         <div
           class=":uno: h-8 w-8 flex items-center justify-center rounded-lg bg-primary-soft text-primary-strong"

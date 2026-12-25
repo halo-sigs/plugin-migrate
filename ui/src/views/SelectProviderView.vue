@@ -11,7 +11,7 @@ const router = useRouter()
 const handleSelectProvider = (provider: Provider) => {
   router.push({
     name: 'MigrateExecute',
-    query: { provider: provider.name }
+    query: { provider: provider.name },
   })
 }
 </script>
@@ -19,7 +19,7 @@ const handleSelectProvider = (provider: Provider) => {
 <template>
   <VPageHeader title="迁移">
     <template #icon>
-      <SolarTransferHorizontalBoldDuotone class=":uno: mr-2 self-center" />
+      <SolarTransferHorizontalBoldDuotone />
     </template>
   </VPageHeader>
 
